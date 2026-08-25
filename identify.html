@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Waste Scanner - EcoQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="scanner-page">
+
+        <div class="scanner-header">
+            <button class="back-btn" onclick="window.location.href='dashboard.html'">
+                ← Back
+            </button>
+
+            <div>
+                <h1>♻️ AI Waste Scanner</h1>
+                <p>Scan waste and let EcoQuest identify the correct category.</p>
+            </div>
+        </div>
+
+        <div class="scanner-card">
+
+            <div class="camera-box" id="cameraBox">
+
+                <div class="camera-icon">📷</div>
+
+                <h2>Scan Your Waste</h2>
+
+                <p>
+                    Take a photo or upload an image of the waste item.
+                </p>
+
+                <img id="imagePreview" alt="Waste preview">
+
+            </div>
+
+            <div class="scanner-buttons">
+
+                <label class="scan-button">
+                    📷 Scan with Camera
+                    <input
+                        type="file"
+                        id="cameraInput"
+                        accept="image/*"
+                        capture="environment"
+                        hidden>
+                </label>
+
+                <label class="upload-button">
+                    📁 Upload Image
+                    <input
+                        type="file"
+                        id="uploadInput"
+                        accept="image/*"
+                        hidden>
+                </label>
+
+            </div>
+
+            <button
+                id="analyzeButton"
+                class="analyze-button"
+                onclick="analyzeWaste()"
+                disabled>
+                🤖 Analyze Waste
+            </button>
+
+            <div id="loading" class="loading">
+                🤖 AI is analyzing your waste...
+            </div>
+
+            <div id="result" class="ai-result">
+
+                <div class="ai-title">
+                    🤖 AI Result
+                </div>
+
+                <h2 id="wasteName">Plastic Bottle</h2>
+
+                <div class="category">
+                    <span>Category</span>
+                    <strong id="wasteCategory">
+                        🔵 Dry / Recyclable
+                    </strong>
+                </div>
+
+                <div class="bin">
+                    <span>Correct Bin</span>
+                    <strong id="wasteBin">
+                        🔵 Blue Bin
+                    </strong>
+                </div>
+
+                <div class="xp">
+                    ⭐ +10 XP
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="categories">
+
+            <h2>♻️ EcoQuest Waste Categories</h2>
+
+            <div class="category-grid">
+
+                <div class="category-card wet">
+                    <div>🟢</div>
+                    <h3>Wet / Biodegradable</h3>
+                    <p>Food, fruit peels, vegetables, tea leaves, flowers</p>
+                </div>
+
+                <div class="category-card dry">
+                    <div>🔵</div>
+                    <h3>Dry / Recyclable</h3>
+                    <p>Plastic, paper, cardboard, metal, clean packaging</p>
+                </div>
+
+                <div class="category-card hazardous">
+                    <div>🔴</div>
+                    <h3>Hazardous</h3>
+                    <p>Batteries, chemicals, medicines and harmful waste</p>
+                </div>
+
+                <div class="category-card ewaste">
+                    <div>🟣</div>
+                    <h3>E-Waste</h3>
+                    <p>Phones, chargers, cables, keyboards and electronics</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
