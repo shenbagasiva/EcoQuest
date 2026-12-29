@@ -1,4 +1,4 @@
-# EcoQuest – AI-Powered Waste Segregation Platform
+# 🌱 EcoQuest – AI-Powered Waste Segregation Platform
 
 EcoQuest is an AI-powered, gamified web application designed to encourage responsible waste segregation. It uses image classification to identify different categories of waste and provides an interactive platform for users to track their environmental activities.
 
@@ -13,7 +13,47 @@ EcoQuest is an AI-powered, gamified web application designed to encourage respon
 
 ## 📸 Project Screenshots
 
-Add your actual screenshot images here using their exact filenames.
+### Dashboard
+![EcoQuest Dashboard](screenshot/dashboard.png)
+
+### AI Waste Scanner
+![AI Waste Scanner](screenshot/scanner.png)
+
+### Scan Result
+![Scan Result](screenshot/scan-result.png)
+
+### Waste Categories
+![Waste Categories](screenshot/waste-categories.png)
+
+### Achievements
+![Achievements](screenshot/achievements.png)
+
+### Progress Tracking
+![Progress Tracking](screenshot/progress.png)
+
+### Login
+![Login](screenshot/login.png)
+
+### Registration
+![Registration](screenshot/register.png)
+
+### Forgot Password
+![Forgot Password](screenshot/forgot-password.png)
+
+### OTP Verification
+![OTP Verification](screenshot/verify-otp.png)
+
+### Password Reset
+![Password Reset](screenshot/reset-password.png)
+
+### Email Verification
+![Email Verification](screenshot/email-verification.png)
+
+### User Profile
+![User Profile](screenshot/user-profile.png)
+
+### Additional Feature
+![Additional Feature](screenshot/additional-feature.png)
 
 ## 🛠️ Technologies Used
 
@@ -31,7 +71,14 @@ Add your actual screenshot images here using their exact filenames.
 ```text
 EcoQuest/
 ├── Backend/
+│   ├── app.py
+│   ├── auth.py
+│   ├── database.py
+│   └── __init__.py
 ├── my_model/
+│   ├── model.json
+│   ├── metadata.json
+│   └── weights.bin
 ├── screenshot/
 ├── index.html
 ├── dashboard.html
