@@ -1,4 +1,4 @@
-# 🌱 EcoQuest – AI-Powered Waste Segregation Platform
+# EcoQuest – AI-Powered Waste Segregation Platform
 
 EcoQuest is an AI-powered, gamified web application designed to encourage responsible waste segregation. It uses image classification to identify different categories of waste and provides an interactive platform for users to track their environmental activities.
 
@@ -10,6 +10,10 @@ EcoQuest is an AI-powered, gamified web application designed to encourage respon
 - **Password Recovery:** OTP-based email verification and password reset.
 - **Gamification:** XP, levels, streaks and achievements.
 - **Progress Dashboard:** Displays waste identification activity and progress.
+
+## 📸 Project Screenshots
+
+Add your actual screenshot images here using their exact filenames.
 
 ## 🛠️ Technologies Used
 
@@ -27,14 +31,8 @@ EcoQuest is an AI-powered, gamified web application designed to encourage respon
 ```text
 EcoQuest/
 ├── Backend/
-│   ├── app.py
-│   ├── auth.py
-│   ├── database.py
-│   └── __init__.py
 ├── my_model/
-│   ├── model.json
-│   ├── metadata.json
-│   └── weights.bin
+├── screenshot/
 ├── index.html
 ├── dashboard.html
 ├── identify.html
@@ -68,12 +66,13 @@ pip install -r requirements.txt
 
 ### 3. Configure email settings
 
-Set the following environment variables if you want to use email-based OTP functionality:
+Set the following environment variables for email-based OTP functionality:
 
+- `ECOQUEST_EMAIL`
 - `ECOQUEST_APP_PASSWORD`
-- `ECOQUEST_SECRET_KEY` (if configured in the backend)
+- `ECOQUEST_SECRET_KEY`
 
-Never publish email passwords or other private credentials.
+Never publish email passwords or private credentials.
 
 ### 4. Run the application
 
@@ -81,7 +80,7 @@ Never publish email passwords or other private credentials.
 python Backend/app.py
 ```
 
-Open the local application at:
+Open the application at:
 
 `http://127.0.0.1:5000`
 
