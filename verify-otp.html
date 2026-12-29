@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | EcoQuest</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #234b31;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+        }
+
+        .logo { text-align: center; font-size: 32px; }
+
+        h1 { text-align: center; }
+
+        .subtitle {
+            text-align: center;
+            color: #718078;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin: 25px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd8ce;
+            border-radius: 9px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #27864b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 9px;
+            background: #27864b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back {
+            display: block;
+            margin-top: 22px;
+            text-align: center;
+            color: #27864b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">🌱</div>
+
+        <h1>Verify Your Email</h1>
+
+        <p class="subtitle">
+            Enter the 6-digit verification code sent to your registered email.
+        </p>
+
+        <form id="otpForm">
+            <label for="otp">Verification Code</label>
+
+            <input
+                type="text"
+                id="otp"
+                placeholder="000000"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                pattern="[0-9]{6}"
+                required
+            >
+
+            <button type="submit" id="verifyBtn">
+                Verify Code
+            </button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <a href="forgot-password.html" class="back">
+            ← Back
+        </a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get("email");
+
+        const form = document.getElementById("otpForm");
+        const otpInput = document.getElementById("otp");
+        const message = document.getElementById("message");
+        const verifyBtn = document.getElementById("verifyBtn");
+
+        if (!email) {
+            form.style.display = "none";
+            message.style.color = "#d32f2f";
+            message.textContent = "Email information is missing. Please restart the password reset process.";
+        }
+
+        otpInput.addEventListener("input", function() {
+            otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+        });
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const otp = otpInput.value.trim();
+
+            if (!/^\d{6}$/.test(otp)) {
+                message.style.color = "#d32f2f";
+                message.textContent = "Please enter a valid 6-digit code.";
+                return;
+            }
+
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = "Verifying...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch("/api/verify-otp", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        otp: otp
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Invalid or expired verification code.");
+                }
+
+                message.style.color = "#27864b";
+                message.textContent = "Email verified successfully!";
+
+                setTimeout(() => {
+                    window.location.href = "reset-password.html";
+                }, 1000);
+
+            } catch (error) {
+                message.style.color = "#d32f2f";
+                message.textContent = error.message;
+
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = "Verify Code";
+            }
+        });
+    </script>
+</body>
+</html>

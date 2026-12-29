@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest | Progress</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .progress-intro {
+            background: linear-gradient(120deg, #e1f5e9, #f3faf5);
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .progress-intro h1 {
+            color: #176b43;
+            margin: 10px 0;
+        }
+
+        .progress-intro p {
+            color: #64766b;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .progress-stat {
+            background: white;
+            padding: 23px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+        }
+
+        .progress-stat h2 {
+            font-size: 30px;
+            color: #18794e;
+            margin: 12px 0 5px;
+        }
+
+        .progress-stat p {
+            color: #829087;
+            margin: 0;
+        }
+
+        .progress-panels {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .progress-panel {
+            background: white;
+            border: 1px solid #e8eee9;
+            padding: 25px;
+            border-radius: 17px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+        }
+
+        .progress-panel h2 {
+            color: #263b30;
+            margin: 8px 0 22px;
+        }
+
+        .chart {
+            height: 210px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 12px;
+            padding: 15px 5px 0;
+            border-bottom: 1px solid #e6eee8;
+        }
+
+        .chart-column {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .chart-bar {
+            width: 65%;
+            min-height: 3px;
+            max-width: 38px;
+            background: linear-gradient(180deg, #55bd83, #18794e);
+            border-radius: 8px 8px 0 0;
+            transition: height 0.4s ease;
+        }
+
+        .chart-value {
+            font-size: 12px;
+            color: #64766b;
+            font-weight: bold;
+        }
+
+        .chart-day {
+            font-size: 11px;
+            color: #829087;
+        }
+
+        .category-item {
+            margin: 19px 0;
+        }
+
+        .category-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #52665a;
+        }
+
+        .category-track {
+            height: 10px;
+            background: #edf2ee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .category-fill {
+            height: 100%;
+            width: 0%;
+            background: #299565;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .category-item:nth-child(2) .category-fill {
+            background: #e6ad42;
+        }
+
+        .category-item:nth-child(3) .category-fill {
+            background: #df7770;
+        }
+
+        .category-item:nth-child(4) .category-fill {
+            background: #7186c7;
+        }
+
+        .history-panel {
+            background: white;
+            border: 1px solid #e8eee9;
+            padding: 25px;
+            border-radius: 17px;
+            margin-bottom: 25px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf1ee;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            background: #eaf6ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .history-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-details strong {
+            color: #263b30;
+        }
+
+        .history-details p {
+            color: #829087;
+            font-size: 12px;
+            margin: 5px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .history-xp {
+            color: #18794e;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #829087;
+        }
+
+        .empty-state span {
+            font-size: 35px;
+        }
+
+        .empty-state p {
+            margin-bottom: 0;
+        }
+
+        @media(max-width: 900px) {
+            .progress-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .progress-intro {
+                padding: 22px;
+            }
+
+            .progress-panel,
+            .history-panel {
+                padding: 17px;
+            }
+
+            .chart {
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span>🌱</span>
+            <h2>EcoQuest</h2>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="identify.html" class="nav-link">
+                <span>♻</span> Waste Scanner
+            </a>
+
+            <a href="achievements.html" class="nav-link">
+                <span>🏆</span> Achievements
+            </a>
+
+            <a href="progress.html" class="nav-link active">
+                <span>📊</span> Progress
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-tip">
+                <span>🌍</span>
+                <h3>Go Green!</h3>
+                <p>Every small action makes our planet better.</p>
+            </div>
+
+            <p class="sidebar-footer">EcoQuest © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">YOUR GREEN JOURNEY</p>
+                <h2>Progress Report</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">🌿</div>
+                <div>
+                    <strong>Eco Warrior</strong>
+                    <small id="profileLevel">Level 1 Beginner</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- INTRO -->
+        <section class="progress-intro">
+
+            <span class="welcome-badge">📊 YOUR ECOQUEST ANALYTICS</span>
+
+            <h1>Your Progress Matters!</h1>
+
+            <p>
+                Every scan is another step towards a cleaner
+                environment. Track your achievements and
+                see how far you've come.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="progress-stats">
+
+            <div class="progress-stat">
+                <span>♻️ Total Waste Scans</span>
+                <h2 id="totalScans">0</h2>
+                <p>Successful scans</p>
+            </div>
+
+            <div class="progress-stat">
+                <span>⭐ Total Experience</span>
+                <h2 id="totalXP">0 XP</h2>
+                <p>Experience earned</p>
+            </div>
+
+            <div class="progress-stat">
+                <span>🔥 Current Streak</span>
+                <h2 id="currentStreak">0 Days</h2>
+                <p>Consecutive active days</p>
+            </div>
+
+        </section>
+
+
+        <!-- CHARTS -->
+        <section class="progress-panels">
+
+            <div class="progress-panel">
+
+                <span class="section-label">LAST 7 DAYS</span>
+                <h2>Scanning Activity</h2>
+
+                <div class="chart" id="weeklyChart">
+                </div>
+
+            </div>
+
+
+            <div class="progress-panel">
+
+                <span class="section-label">WASTE ANALYSIS</span>
+                <h2>Category Breakdown</h2>
+
+                <div id="categoryBreakdown">
+
+                    <div class="empty-state">
+                        <span>♻️</span>
+                        <p>Your category statistics will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="history-panel">
+
+            <span class="section-label">YOUR SCANNING RECORD</span>
+            <h2>Recent Scan History</h2>
+
+            <div id="historyList">
+
+                <div class="empty-state">
+                    <span>🌱</span>
+                    <p>No scans yet. Start your EcoQuest journey!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            🌍 Together for a cleaner, greener tomorrow.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const STORAGE_KEY = "ecoquestProgress";
+
+
+// LOAD SAVED DATA
+function getProgressData() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            return {
+                xp: 0,
+                totalScans: 0,
+                history: [],
+                activeDays: []
+            };
+        }
+
+        const data = JSON.parse(saved);
+
+        return {
+            xp: Number(data.xp) || 0,
+            totalScans: Number(data.totalScans) || 0,
+            history: Array.isArray(data.history) ? data.history : [],
+            activeDays: Array.isArray(data.activeDays) ? data.activeDays : []
+        };
+
+    } catch (error) {
+
+        console.error("Progress loading error:", error);
+
+        return {
+            xp: 0,
+            totalScans: 0,
+            history: [],
+            activeDays: []
+        };
+    }
+}
+
+
+// DATE HELPERS
+function dateKey(date) {
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// CALCULATE STREAK
+function calculateStreak(activeDays) {
+
+    const dates = [...new Set(activeDays)];
+
+    if (dates.length === 0) return 0;
+
+    const today = dateKey(new Date());
+
+    const yesterdayDate = new Date();
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+
+    const yesterday = dateKey(yesterdayDate);
+
+    const lastDate = dates.includes(today)
+        ? today
+        : dates.includes(yesterday)
+            ? yesterday
+            : null;
+
+    if (!lastDate) return 0;
+
+    let streak = 0;
+    const current = new Date(lastDate + "T12:00:00");
+
+    while (dates.includes(dateKey(current))) {
+
+        streak++;
+
+        current.setDate(current.getDate() - 1);
+    }
+
+    return streak;
+}
+
+
+// SAFE HTML TEXT
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+
+// CATEGORY ICONS
+function getCategoryIcon(category) {
+
+    const name = String(category || "").toLowerCase();
+
+    if (name.includes("wet")) return "🍃";
+    if (name.includes("dry")) return "♻️";
+    if (name.includes("hazard")) return "⚠️";
+    if (name.includes("e-waste") || name.includes("ewaste")) return "🔋";
+
+    return "♻️";
+}
+
+
+// CATEGORY BREAKDOWN
+function updateCategoryBreakdown(history) {
+
+    const categories = [
+        "Wet-Biodegradable",
+        "Dry-Recyclable",
+        "Hazardous",
+        "E-Waste"
+    ];
+
+    const counts = {};
+
+    categories.forEach(category => {
+        counts[category] = 0;
+    });
+
+    history.forEach(scan => {
+
+        const category = String(scan.category || "")
+            .toLowerCase()
+            .replace(/[^a-z]/g, "");
+
+        if (category.includes("wetbiodegradable")) {
+            counts["Wet-Biodegradable"]++;
+        }
+        else if (category.includes("dryrecyclable")) {
+            counts["Dry-Recyclable"]++;
+        }
+        else if (category.includes("hazardous")) {
+            counts["Hazardous"]++;
+        }
+        else if (category.includes("ewaste")) {
+            counts["E-Waste"]++;
+        }
+
+    });
+
+    const total = categories.reduce(
+        (sum, category) => sum + counts[category], 0
+    );
+
+    const container = document.getElementById("categoryBreakdown");
+
+    container.innerHTML = categories.map(category => {
+
+        const count = counts[category];
+
+        const percentage = total > 0
+            ? count / total * 100
+            : 0;
+
+        return `
+            <div class="category-item">
+
+                <div class="category-info">
+                    <span>${getCategoryIcon(category)} ${category}</span>
+                    <strong>${count} (${percentage.toFixed(1)}%)</strong>
+                </div>
+
+                <div class="category-track">
+                    <div class="category-fill"
+                         style="width:${percentage}%">
+                    </div>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+// WEEKLY ACTIVITY CHART
+function updateWeeklyChart(history) {
+
+    const chart = document.getElementById("weeklyChart");
+
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+
+        const date = new Date();
+
+        date.setDate(date.getDate() - i);
+
+        days.push({
+            key: dateKey(date),
+            label: date.toLocaleDateString("en-IN", {
+                weekday: "short"
+            }),
+            count: 0
+        });
+
+    }
+
+    history.forEach(scan => {
+
+        const day = days.find(item => item.key === scan.date);
+
+        if (day) {
+            day.count++;
+        }
+
+    });
+
+    const maximum = Math.max(1, ...days.map(day => day.count));
+
+    chart.innerHTML = days.map(day => {
+
+        const height = day.count === 0
+            ? 3
+            : Math.max(8, day.count / maximum * 145);
+
+        return `
+            <div class="chart-column">
+
+                <span class="chart-value">${day.count}</span>
+
+                <div class="chart-bar"
+                     style="height:${height}px"
+                     title="${day.count} scans">
+                </div>
+
+                <span class="chart-day">${day.label}</span>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// RECENT HISTORY
+function updateHistory(history) {
+
+    const container = document.getElementById("historyList");
+
+    if (history.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-state">
+                <span>🌱</span>
+                <p>No scans yet. Start your EcoQuest journey!</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    const recent = [...history]
+        .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
+        .slice(0, 10);
+
+    container.innerHTML = recent.map(scan => {
+
+        const category = escapeHTML(scan.category || "Waste scanned");
+
+        const confidence = Number(scan.confidence) || 0;
+
+        const date = scan.timestamp
+            ? new Date(scan.timestamp).toLocaleString()
+            : escapeHTML(scan.date || "Date unavailable");
+
+        return `
+            <div class="history-item">
+
+                <div class="history-icon">
+                    ${getCategoryIcon(scan.category)}
+                </div>
+
+                <div class="history-details">
+
+                    <strong>${category}</strong>
+
+                    <p>
+                        ${date} · ${confidence.toFixed(2)}% confidence
+                    </p>
+
+                </div>
+
+                <span class="history-xp">+10 XP</span>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// UPDATE ALL PROGRESS
+function updateProgressPage() {
+
+    const data = getProgressData();
+
+    const level = Math.floor(data.xp / 100) + 1;
+
+    const streak = calculateStreak(data.activeDays);
+
+    document.getElementById("totalScans").textContent =
+        data.totalScans;
+
+    document.getElementById("totalXP").textContent =
+        data.xp + " XP";
+
+    document.getElementById("currentStreak").textContent =
+        streak + (streak === 1 ? " Day" : " Days");
+
+    document.getElementById("profileLevel").textContent =
+        "Level " + level;
+
+    updateCategoryBreakdown(data.history);
+
+    updateWeeklyChart(data.history);
+
+    updateHistory(data.history);
+
+    console.log("EcoQuest progress page updated!");
+    console.log("Total scans:", data.totalScans);
+    console.log("XP:", data.xp);
+    console.log("Level:", level);
+    console.log("Streak:", streak);
+
+}
+
+
+// START
+updateProgressPage();
+
+</script>
+
+</body>
+</html>

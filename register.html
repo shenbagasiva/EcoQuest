@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest | Create Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #24432c;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 440px;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #238447;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5dfd6;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #238447;
+            box-shadow: 0 0 0 3px rgba(35,132,71,0.10);
+        }
+
+        input.invalid {
+            border: 1.5px solid #e53935;
+            background: #fffafa;
+        }
+
+        input.invalid:focus {
+            box-shadow: 0 0 0 3px rgba(229,57,53,0.10);
+        }
+
+        input.valid {
+            border: 1.5px solid #238447;
+        }
+
+        .error {
+            display: none;
+            color: #d32f2f;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 13px;
+            border: none;
+            background: none;
+            color: #238447;
+            cursor: pointer;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: #238447;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            background: #176536;
+        }
+
+        .register-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #238447;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">🌱 EcoQuest</div>
+
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Start your journey towards a greener planet.</p>
+
+    <form id="registerForm" novalidate>
+
+        <!-- USERNAME -->
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a username"
+                minlength="3"
+                maxlength="30"
+                autocomplete="username"
+                required
+            >
+            <div class="error" id="usernameError"></div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+                <button type="button" class="toggle"
+                    onclick="togglePassword('password', this)">
+                    Show
+                </button>
+            </div>
+
+            <div class="error" id="passwordError"></div>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                >
+                <button type="button" class="toggle"
+                    onclick="togglePassword('confirmPassword', this)">
+                    Show
+                </button>
+            </div>
+
+            <div class="error" id="confirmPasswordError"></div>
+        </div>
+
+        <button type="submit" class="register-btn" id="registerButton">
+            Create Account
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <p class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script>
+
+    const form = document.getElementById("registerForm");
+
+    const username = document.getElementById("username");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const message = document.getElementById("message");
+    const registerButton = document.getElementById("registerButton");
+
+    function togglePassword(fieldId, button) {
+        const field = document.getElementById(fieldId);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.textContent = "Hide";
+        } else {
+            field.type = "password";
+            button.textContent = "Show";
+        }
+    }
+
+    function showError(field, errorId, text) {
+        field.classList.remove("valid");
+        field.classList.add("invalid");
+
+        const error = document.getElementById(errorId);
+        error.textContent = text;
+        error.classList.add("show");
+    }
+
+    function clearError(field, errorId) {
+        field.classList.remove("invalid");
+
+        const error = document.getElementById(errorId);
+        error.textContent = "";
+        error.classList.remove("show");
+    }
+
+    function showValid(field, errorId) {
+        clearError(field, errorId);
+        field.classList.add("valid");
+    }
+
+    function validateUsername() {
+        const value = username.value.trim();
+
+        if (!value) {
+            showError(username, "usernameError", "Username is required.");
+            return false;
+        }
+
+        if (value.length < 3 || value.length > 30) {
+            showError(username, "usernameError",
+                "Username must contain 3 to 30 characters.");
+            return false;
+        }
+
+        showValid(username, "usernameError");
+        return true;
+    }
+
+    function validateEmail() {
+        const value = email.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!value) {
+            showError(email, "emailError", "Email is required.");
+            return false;
+        }
+
+        if (!emailPattern.test(value)) {
+            showError(email, "emailError",
+                "Please enter a valid email address.");
+            return false;
+        }
+
+        showValid(email, "emailError");
+        return true;
+    }
+
+    function validatePassword() {
+        if (password.value.length < 8) {
+            showError(password, "passwordError",
+                "Password must contain at least 8 characters.");
+            return false;
+        }
+
+        showValid(password, "passwordError");
+        return true;
+    }
+
+    function validateConfirmPassword() {
+        if (!confirmPassword.value) {
+            showError(confirmPassword, "confirmPasswordError",
+                "Please confirm your password.");
+            return false;
+        }
+
+        if (password.value !== confirmPassword.value) {
+            showError(confirmPassword, "confirmPasswordError",
+                "Passwords do not match.");
+            return false;
+        }
+
+        showValid(confirmPassword, "confirmPasswordError");
+        return true;
+    }
+
+    // Remove field errors while typing
+    username.addEventListener("input", () => {
+        clearError(username, "usernameError");
+        message.textContent = "";
+    });
+
+    email.addEventListener("input", () => {
+        clearError(email, "emailError");
+        message.textContent = "";
+    });
+
+    password.addEventListener("input", () => {
+        clearError(password, "passwordError");
+        message.textContent = "";
+
+        if (confirmPassword.value) {
+            validateConfirmPassword();
+        }
+    });
+
+    confirmPassword.addEventListener("input", () => {
+        clearError(confirmPassword, "confirmPasswordError");
+        message.textContent = "";
+
+        if (confirmPassword.value) {
+            validateConfirmPassword();
+        }
+    });
+
+    // Registration
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        message.textContent = "";
+
+        const usernameValid = validateUsername();
+        const emailValid = validateEmail();
+        const passwordValid = validatePassword();
+        const confirmValid = validateConfirmPassword();
+
+        if (!usernameValid || !emailValid ||
+            !passwordValid || !confirmValid) {
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Creating Account...";
+
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username.value.trim(),
+                    email: email.value.trim(),
+                    password: password.value
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+
+                if (result.field === "username") {
+                    showError(username, "usernameError",
+                        result.message || "This username is already taken.");
+                    username.focus();
+                }
+                else if (result.field === "email") {
+                    showError(email, "emailError",
+                        result.message || "This email is already registered.");
+                    email.focus();
+                }
+                else {
+                    message.style.color = "#d32f2f";
+                    message.textContent =
+                        result.message || "Registration failed.";
+                }
+
+                return;
+            }
+
+            message.style.color = "#238447";
+            message.textContent =
+                "Account created successfully! Redirecting...";
+
+            form.reset();
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 1200);
+
+        } catch (error) {
+            message.style.color = "#d32f2f";
+            message.textContent =
+                "Unable to connect to the server. Please try again.";
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Create Account";
+        }
+    });
+
+</script>
+
+</body>
+</html>

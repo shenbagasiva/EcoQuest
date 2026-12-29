@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest - AI Waste Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="scanner-page">
+
+    <!-- HEADER -->
+    <div class="scanner-header">
+        <button class="back-btn"
+            onclick="window.location.href='dashboard.html'">
+            ← Back
+        </button>
+
+        <div>
+            <h1>♻️ AI Waste Scanner</h1>
+            <p>Scan waste using your camera or upload an image.</p>
+        </div>
+    </div>
+
+    <!-- SCANNER -->
+    <div class="scanner-card">
+
+        <div class="camera-box" id="cameraBox">
+
+            <div class="camera-icon">📷</div>
+
+            <h2>Scan Your Waste</h2>
+
+            <p>Start your webcam or upload an image.</p>
+
+            <video id="cameraFeed"
+                autoplay
+                playsinline
+                style="display:none; width:100%; max-height:350px; object-fit:contain; border-radius:12px;">
+            </video>
+
+            <img id="imagePreview" alt="Waste preview">
+
+            <canvas id="cameraCanvas" hidden></canvas>
+
+        </div>
+
+        <!-- CAMERA AND UPLOAD BUTTONS -->
+        <div class="scanner-buttons">
+
+            <button type="button"
+                id="startCameraButton"
+                class="scan-button">
+                📷 Start Camera
+            </button>
+
+            <button type="button"
+                id="captureButton"
+                class="scan-button"
+                hidden>
+                📸 Capture Photo
+            </button>
+
+            <button type="button"
+                id="stopCameraButton"
+                class="upload-button"
+                hidden>
+                ⏹ Stop Camera
+            </button>
+
+            <label class="upload-button">
+                📁 Upload Image
+
+                <input type="file"
+                    id="uploadInput"
+                    accept="image/*"
+                    hidden>
+            </label>
+
+        </div>
+
+        <!-- ANALYZE -->
+        <button id="analyzeButton"
+            class="analyze-button"
+            onclick="analyzeWaste()"
+            disabled>
+            🤖 Analyze Waste
+        </button>
+
+        <div id="loading" class="loading">
+            🤖 AI is analyzing your waste...
+        </div>
+
+        <!-- AI RESULT -->
+        <div id="result" class="ai-result">
+
+            <div class="ai-title">🤖 AI Result</div>
+
+            <h2 id="wasteName">Waste Name</h2>
+
+            <div class="category">
+                <span>Category</span>
+                <strong id="wasteCategory"></strong>
+            </div>
+
+            <div class="bin">
+                <span>Correct Bin</span>
+                <strong id="wasteBin"></strong>
+            </div>
+
+            <div class="xp">⭐ +10 XP</div>
+
+        </div>
+
+    </div>
+
+    <!-- CATEGORY INFORMATION -->
+    <div class="categories">
+
+        <h2>♻️ EcoQuest Waste Categories</h2>
+
+        <div class="category-grid">
+
+            <div class="category-card wet">
+                <div>🟢</div>
+                <h3>Wet / Biodegradable</h3>
+                <p>Food, fruit peels, vegetables, tea leaves and flowers.</p>
+            </div>
+
+            <div class="category-card dry">
+                <div>🔵</div>
+                <h3>Dry / Recyclable</h3>
+                <p>Plastic, paper, cardboard, metal and clean packaging.</p>
+            </div>
+
+            <div class="category-card hazardous">
+                <div>🔴</div>
+                <h3>Hazardous</h3>
+                <p>Batteries, chemicals and other harmful waste.</p>
+            </div>
+
+            <div class="category-card ewaste">
+                <div>🟣</div>
+                <h3>E-Waste</h3>
+                <p>Phones, chargers, cables, keyboards and electronics.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- AI LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

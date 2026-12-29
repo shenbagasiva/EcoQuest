@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest | Achievements</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .achievement-intro {
+            background: linear-gradient(120deg, #e1f5e9, #f3faf5);
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .achievement-intro h1 {
+            color: #176b43;
+            margin: 10px 0;
+        }
+
+        .achievement-intro p {
+            color: #64766b;
+        }
+
+        .achievement-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .achievement-stat {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+        }
+
+        .achievement-stat h2 {
+            color: #18794e;
+            margin: 10px 0 5px;
+            font-size: 28px;
+        }
+
+        .achievement-stat p {
+            color: #829087;
+            margin: 0;
+        }
+
+        .achievement-heading {
+            margin: 25px 0 18px;
+        }
+
+        .achievement-heading h2 {
+            color: #263b30;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: white;
+            border: 1px solid #e8eee9;
+            border-radius: 17px;
+            padding: 23px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+            transition: 0.25s ease;
+        }
+
+        .achievement-card.unlocked {
+            border-color: #a8d8b9;
+            background: #fbfffc;
+        }
+
+        .achievement-card.locked {
+            opacity: 0.68;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .achievement-icon {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            border-radius: 17px;
+            background: #eaf6ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .locked .achievement-icon {
+            background: #f0f1f0;
+            filter: grayscale(1);
+        }
+
+        .achievement-details {
+            flex: 1;
+        }
+
+        .achievement-details h3 {
+            margin: 0 0 7px;
+            color: #263b30;
+        }
+
+        .achievement-details p {
+            margin: 0 0 10px;
+            color: #829087;
+            font-size: 13px;
+        }
+
+        .achievement-status {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e2f5e8;
+            color: #18794e;
+        }
+
+        .locked .achievement-status {
+            background: #eeeeee;
+            color: #777;
+        }
+
+        .achievement-progress {
+            margin-top: 10px;
+            height: 6px;
+            background: #edf2ee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .achievement-progress-fill {
+            height: 100%;
+            background: #299565;
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        .achievement-footer {
+            margin-top: 30px;
+            color: #829087;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 850px) {
+            .achievement-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .achievement-intro {
+                padding: 22px;
+            }
+
+            .achievement-card {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .achievement-icon {
+                width: 52px;
+                height: 52px;
+                min-width: 52px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span>🌱</span>
+            <h2>EcoQuest</h2>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="identify.html" class="nav-link">
+                <span>♻</span> Waste Scanner
+            </a>
+
+            <a href="achievements.html" class="nav-link active">
+                <span>🏆</span> Achievements
+            </a>
+
+            <a href="progress.html" class="nav-link">
+                <span>📊</span> Progress
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <span>🌍</span>
+                <h3>Go Green!</h3>
+                <p>Every small action makes our planet better.</p>
+            </div>
+
+            <p class="sidebar-footer">EcoQuest © 2026</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-label">YOUR GREEN JOURNEY</p>
+                <h2>Achievements 🏆</h2>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">🌿</div>
+
+                <div>
+                    <strong>Eco Warrior</strong>
+                    <small id="profileLevel">Level 1 Eco Beginner</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- INTRO -->
+        <section class="achievement-intro">
+
+            <span class="welcome-badge">
+                🏆 YOUR ACCOMPLISHMENTS
+            </span>
+
+            <h1>Every Action Counts!</h1>
+
+            <p>
+                Complete challenges, earn experience and unlock
+                achievements as you make the planet greener.
+            </p>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="achievement-summary">
+
+            <div class="achievement-stat">
+
+                <span>🏆 Total Achievements</span>
+
+                <h2 id="unlockedCount">0 / 5</h2>
+
+                <p>Badges unlocked</p>
+
+            </div>
+
+
+            <div class="achievement-stat">
+
+                <span>⭐ Experience</span>
+
+                <h2 id="totalXP">0 XP</h2>
+
+                <p>Total XP earned</p>
+
+            </div>
+
+
+            <div class="achievement-stat">
+
+                <span>♻️ Waste Scans</span>
+
+                <h2 id="totalScans">0</h2>
+
+                <p>Total successful scans</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section>
+
+            <div class="achievement-heading">
+
+                <span class="section-label">YOUR COLLECTION</span>
+
+                <h2>All Achievements</h2>
+
+                <p>Unlock all five badges through your EcoQuest journey.</p>
+
+            </div>
+
+            <div class="achievement-grid" id="achievementGrid">
+            </div>
+
+        </section>
+
+
+        <footer class="achievement-footer">
+            🌍 Keep recycling. Keep earning. Keep protecting our planet.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const STORAGE_KEY = "ecoquestProgress";
+
+
+// LOAD SAVED PROGRESS
+function getProgress() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            return {
+                xp: 0,
+                totalScans: 0,
+                history: [],
+                activeDays: []
+            };
+        }
+
+        const data = JSON.parse(saved);
+
+        return {
+            xp: Math.max(0, Number(data.xp) || 0),
+            totalScans: Math.max(0, Number(data.totalScans) || 0),
+            history: Array.isArray(data.history) ? data.history : [],
+            activeDays: Array.isArray(data.activeDays)
+                ? data.activeDays
+                : []
+        };
+
+    } catch (error) {
+
+        console.error("Achievement data loading error:", error);
+
+        return {
+            xp: 0,
+            totalScans: 0,
+            history: [],
+            activeDays: []
+        };
+
+    }
+
+}
+
+
+// DATE FORMAT
+function formatDate(date) {
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+// CALCULATE CURRENT STREAK
+function calculateStreak(activeDays) {
+
+    const dates = [...new Set(activeDays)];
+
+    const today = formatDate(new Date());
+
+    const yesterdayDate = new Date();
+
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+
+    const yesterday = formatDate(yesterdayDate);
+
+    const lastDate = dates.includes(today)
+        ? today
+        : dates.includes(yesterday)
+            ? yesterday
+            : null;
+
+    if (!lastDate) return 0;
+
+    let streak = 0;
+
+    const checkDate = new Date(lastDate + "T12:00:00");
+
+    while (dates.includes(formatDate(checkDate))) {
+
+        streak++;
+
+        checkDate.setDate(checkDate.getDate() - 1);
+
+    }
+
+    return streak;
+
+}
+
+
+// LEVEL NAME
+function getLevelName(level) {
+
+    if (level >= 10) return "Planet Guardian";
+
+    if (level >= 7) return "Eco Champion";
+
+    if (level >= 4) return "Eco Explorer";
+
+    if (level >= 2) return "Eco Learner";
+
+    return "Eco Beginner";
+
+}
+
+
+// ACHIEVEMENT DEFINITIONS
+function getAchievements(data) {
+
+    const streak = calculateStreak(data.activeDays);
+
+    return [
+
+        {
+            id: "first-scan",
+            name: "First Scan",
+            icon: "🌱",
+            description: "Complete your very first waste scan.",
+            progress: data.totalScans,
+            target: 1,
+            unlocked: data.totalScans >= 1
+        },
+
+        {
+            id: "recycling-rookie",
+            name: "Recycling Rookie",
+            icon: "♻️",
+            description: "Successfully scan 10 waste items.",
+            progress: data.totalScans,
+            target: 10,
+            unlocked: data.totalScans >= 10
+        },
+
+        {
+            id: "eco-star",
+            name: "Eco Star",
+            icon: "⭐",
+            description: "Earn 100 experience points.",
+            progress: data.xp,
+            target: 100,
+            unlocked: data.xp >= 100
+        },
+
+        {
+            id: "consistent-warrior",
+            name: "Consistent Warrior",
+            icon: "🔥",
+            description: "Maintain a 5-day scanning streak.",
+            progress: streak,
+            target: 5,
+            unlocked: streak >= 5
+        },
+
+        {
+            id: "planet-protector",
+            name: "Planet Protector",
+            icon: "🌍",
+            description: "Successfully scan 50 waste items.",
+            progress: data.totalScans,
+            target: 50,
+            unlocked: data.totalScans >= 50
+        }
+
+    ];
+
+}
+
+
+// SAFE HTML
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+
+// RENDER ACHIEVEMENTS
+function renderAchievements(achievements) {
+
+    const grid = document.getElementById("achievementGrid");
+
+    grid.innerHTML = achievements.map(item => {
+
+        const status = item.unlocked ? "Unlocked" : "Locked";
+
+        const cardClass = item.unlocked ? "unlocked" : "locked";
+
+        const percentage = Math.min(
+            100,
+            (item.progress / item.target) * 100
+        );
+
+        const progressText = item.unlocked
+            ? "Requirement completed!"
+            : `${Math.min(item.progress, item.target)} / ${item.target} completed`;
+
+        return `
+
+            <div class="achievement-card ${cardClass}">
+
+                <div class="achievement-icon">
+                    ${item.icon}
+                </div>
+
+                <div class="achievement-details">
+
+                    <h3>${escapeHTML(item.name)}</h3>
+
+                    <p>${escapeHTML(item.description)}</p>
+
+                    <span class="achievement-status">
+                        ${item.unlocked ? "✓ " : "🔒 "}${status}
+                    </span>
+
+                    <div class="achievement-progress">
+
+                        <div class="achievement-progress-fill"
+                             style="width:${percentage}%">
+                        </div>
+
+                    </div>
+
+                    <p style="margin-top:6px;">
+                        ${progressText}
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+// UPDATE ACHIEVEMENTS PAGE
+function updateAchievements() {
+
+    const data = getProgress();
+
+    const achievements = getAchievements(data);
+
+    const unlocked = achievements.filter(
+        item => item.unlocked
+    ).length;
+
+    const level = Math.floor(data.xp / 100) + 1;
+
+    document.getElementById("unlockedCount").textContent =
+        `${unlocked} / ${achievements.length}`;
+
+    document.getElementById("totalXP").textContent =
+        `${data.xp} XP`;
+
+    document.getElementById("totalScans").textContent =
+        data.totalScans;
+
+    document.getElementById("profileLevel").textContent =
+        `Level ${level} ${getLevelName(level)}`;
+
+    renderAchievements(achievements);
+
+    console.log("========== ECOQUEST ACHIEVEMENTS ==========");
+
+    console.log("Unlocked:", unlocked);
+
+    console.log("Total XP:", data.xp);
+
+    console.log("Total scans:", data.totalScans);
+
+    console.log("Current streak:", calculateStreak(data.activeDays));
+
+    console.log("===========================================");
+
+}
+
+
+// INITIALIZE
+updateAchievements();
+
+
+// REFRESH WHEN RETURNING TO THIS TAB
+window.addEventListener("pageshow", updateAchievements);
+
+</script>
+
+</body>
+</html>

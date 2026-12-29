@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoQuest | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard-stat-note {
+            color: #299565;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .dashboard-activity-empty {
+            padding: 20px 0;
+            color: #829087;
+        }
+
+        .dashboard-activity-empty p {
+            margin-top: 8px;
+        }
+
+        .dashboard-bottom .activity-item {
+            overflow-wrap: anywhere;
+        }
+
+        .challenge-progress > div {
+            transition: width .35s ease;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span>🌱</span>
+            <h2>EcoQuest</h2>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="identify.html" class="nav-link">
+                <span>♻</span> Waste Scanner
+            </a>
+
+            <a href="achievements.html" class="nav-link">
+                <span>🏆</span> Achievements
+            </a>
+
+            <a href="progress.html" class="nav-link">
+                <span>📊</span> Progress
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <span>🌍</span>
+                <h3>Go Green!</h3>
+                <p>Every small action makes our planet better.</p>
+            </div>
+
+            <p class="sidebar-footer">EcoQuest © 2026</p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+
+            <div>
+                <p class="topbar-label">YOUR PERSONAL DASHBOARD</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">🌿</div>
+
+                <div>
+                    <strong>Eco Warrior</strong>
+                    <small id="profileLevel">Level 1 Beginner</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-badge">
+                    🌱 KEEP THE PLANET GREEN
+                </span>
+
+                <h1>Welcome back,<br>Eco Warrior! 👋</h1>
+
+                <p>
+                    Your little efforts today can create
+                    a cleaner and greener tomorrow.
+                </p>
+
+                <button onclick="window.location.href='identify.html'">
+                    Start Recycling →
+                </button>
+
+            </div>
+
+            <div class="welcome-art">
+
+                <div class="art-circle">🌳</div>
+
+                <span class="art-leaf leaf-one">🍃</span>
+                <span class="art-leaf leaf-two">🌿</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-heading">
+
+            <div>
+                <h2>Your Overview</h2>
+                <p>Track your environmental impact.</p>
+            </div>
+
+        </section>
+
+
+        <section class="stats-grid">
+
+            <!-- XP -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon xp-icon">⭐</span>
+                    <span class="stat-tag">EXPERIENCE</span>
+                </div>
+
+                <h2>
+                    <span id="dashboardXP">0</span>
+                    <small>XP</small>
+                </h2>
+
+                <p>Total experience earned</p>
+
+                <div class="mini-progress">
+                    <div id="xpProgressBar" style="width:0%"></div>
+                </div>
+
+                <p class="dashboard-stat-note" id="xpProgressText">
+                    0 / 100 XP to next level
+                </p>
+
+            </div>
+
+
+            <!-- LEVEL -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon level-icon">🏆</span>
+                    <span class="stat-tag">YOUR RANK</span>
+                </div>
+
+                <h2 id="dashboardLevel">Level 1</h2>
+
+                <p id="dashboardRank">Eco Beginner</p>
+
+                <div class="stat-note" id="levelMessage">
+                    Start your green journey!
+                </div>
+
+            </div>
+
+
+            <!-- STREAK -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon streak-icon">🔥</span>
+                    <span class="stat-tag">CONSISTENCY</span>
+                </div>
+
+                <h2 id="dashboardStreak">0 Days</h2>
+
+                <p>Current daily streak</p>
+
+                <div class="stat-note">
+                    Stay active every day!
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOWER SECTION -->
+        <section class="dashboard-bottom">
+
+
+            <!-- DAILY CHALLENGE -->
+            <div class="challenge-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">DAILY MISSION</span>
+                        <h2>Today's Challenge 🎯</h2>
+                    </div>
+
+                    <span class="challenge-emoji">♻️</span>
+
+                </div>
+
+                <p>
+                    Identify and correctly sort 3 waste items today.
+                </p>
+
+                <div class="challenge-progress-info">
+
+                    <span>Progress</span>
+
+                    <strong id="challengeCount">
+                        0 / 3 completed
+                    </strong>
+
+                </div>
+
+                <div class="challenge-progress">
+                    <div id="challengeProgressBar"
+                         style="width:0%">
+                    </div>
+                </div>
+
+                <button onclick="window.location.href='identify.html'">
+                    Complete Challenge →
+                </button>
+
+                <p id="challengeMessage" class="dashboard-stat-note">
+                    Start scanning to complete today's mission!
+                </p>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="activity-card">
+
+                <span class="section-label">YOUR JOURNEY</span>
+
+                <h2>Recent Activity</h2>
+
+                <div id="recentActivity">
+
+                    <div class="dashboard-activity-empty">
+                        <span>🌱</span>
+                        <p>Your scanning activity will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            🌍 Together for a cleaner, greener tomorrow.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const STORAGE_KEY = "ecoquestProgress";
+
+
+// LOAD ECOQUEST DATA
+function getDashboardData() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            return {
+                xp: 0,
+                totalScans: 0,
+                history: [],
+                activeDays: []
+            };
+        }
+
+        const data = JSON.parse(saved);
+
+        return {
+            xp: Number(data.xp) || 0,
+            totalScans: Number(data.totalScans) || 0,
+            history: Array.isArray(data.history) ? data.history : [],
+            activeDays: Array.isArray(data.activeDays)
+                ? data.activeDays
+                : []
+        };
+
+    } catch (error) {
+
+        console.error("Dashboard data error:", error);
+
+        return {
+            xp: 0,
+            totalScans: 0,
+            history: [],
+            activeDays: []
+        };
+
+    }
+
+}
+
+
+// LOCAL DATE KEY
+function getDateKey(date) {
+
+    const year = date.getFullYear();
+
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+// CALCULATE CURRENT STREAK
+function getCurrentStreak(activeDays) {
+
+    const dates = [...new Set(activeDays)];
+
+    const today = getDateKey(new Date());
+
+    const yesterdayDate = new Date();
+
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+
+    const yesterday = getDateKey(yesterdayDate);
+
+    const lastActiveDate = dates.includes(today)
+        ? today
+        : dates.includes(yesterday)
+            ? yesterday
+            : null;
+
+    if (!lastActiveDate) return 0;
+
+    let streak = 0;
+
+    const current = new Date(lastActiveDate + "T12:00:00");
+
+    while (dates.includes(getDateKey(current))) {
+
+        streak++;
+
+        current.setDate(current.getDate() - 1);
+
+    }
+
+    return streak;
+
+}
+
+
+// SAFE TEXT
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+
+// LEVEL NAME
+function getLevelName(level) {
+
+    if (level >= 10) return "Planet Guardian";
+
+    if (level >= 7) return "Eco Champion";
+
+    if (level >= 4) return "Eco Explorer";
+
+    if (level >= 2) return "Eco Learner";
+
+    return "Eco Beginner";
+
+}
+
+
+// UPDATE XP
+function updateXP(data) {
+
+    const xp = data.xp;
+
+    const level = Math.floor(xp / 100) + 1;
+
+    const currentLevelXP = xp % 100;
+
+    document.getElementById("dashboardXP").textContent = xp;
+
+    document.getElementById("dashboardLevel").textContent =
+        "Level " + level;
+
+    document.getElementById("dashboardRank").textContent =
+        getLevelName(level);
+
+    document.getElementById("profileLevel").textContent =
+        "Level " + level + " " + getLevelName(level);
+
+    document.getElementById("xpProgressBar").style.width =
+        currentLevelXP + "%";
+
+    document.getElementById("xpProgressText").textContent =
+        currentLevelXP + " / 100 XP to next level";
+
+    document.getElementById("levelMessage").textContent =
+        "Keep progressing!";
+
+}
+
+
+// UPDATE STREAK
+function updateStreak(data) {
+
+    const streak = getCurrentStreak(data.activeDays);
+
+    document.getElementById("dashboardStreak").textContent =
+        streak + (streak === 1 ? " Day" : " Days");
+
+}
+
+
+// UPDATE DAILY CHALLENGE
+function updateChallenge(history) {
+
+    const today = getDateKey(new Date());
+
+    const todayScans = history.filter(scan => {
+
+        if (scan.date) {
+            return scan.date === today;
+        }
+
+        if (scan.timestamp) {
+            return getDateKey(new Date(scan.timestamp)) === today;
+        }
+
+        return false;
+
+    }).length;
+
+    const completed = Math.min(todayScans, 3);
+
+    const percentage = completed / 3 * 100;
+
+    document.getElementById("challengeCount").textContent =
+        completed + " / 3 completed";
+
+    document.getElementById("challengeProgressBar").style.width =
+        percentage + "%";
+
+    const message = document.getElementById("challengeMessage");
+
+    if (completed >= 3) {
+
+        message.textContent = "🎉 Daily challenge completed!";
+
+    } else {
+
+        message.textContent =
+            (3 - completed) + " more scan(s) to complete today's mission.";
+
+    }
+
+}
+
+
+// CATEGORY ICON
+function getCategoryIcon(category) {
+
+    const name = String(category || "").toLowerCase();
+
+    if (name.includes("wet")) return "🍃";
+
+    if (name.includes("dry")) return "♻️";
+
+    if (name.includes("hazard")) return "⚠️";
+
+    if (name.includes("e-waste") || name.includes("ewaste")) return "🔋";
+
+    return "♻️";
+
+}
+
+
+// UPDATE RECENT ACTIVITY
+function updateRecentActivity(history) {
+
+    const container = document.getElementById("recentActivity");
+
+    if (history.length === 0) {
+
+        container.innerHTML = `
+            <div class="dashboard-activity-empty">
+                <span>🌱</span>
+                <p>No scans yet. Start your EcoQuest journey!</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const recent = [...history]
+        .sort((a, b) =>
+            Number(b.timestamp || 0) - Number(a.timestamp || 0)
+        )
+        .slice(0, 3);
+
+    container.innerHTML = recent.map(scan => {
+
+        const category = escapeHTML(scan.category || "Waste scanned");
+
+        const date = scan.timestamp
+            ? new Date(scan.timestamp).toLocaleString()
+            : escapeHTML(scan.date || "Date unavailable");
+
+        const confidence = Number(scan.confidence) || 0;
+
+        return `
+            <div class="activity-item">
+
+                <span class="activity-icon">
+                    ${getCategoryIcon(scan.category)}
+                </span>
+
+                <div>
+                    <strong>${category}</strong>
+
+                    <p>
+                        ${date} · ${confidence.toFixed(2)}% confidence
+                    </p>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// UPDATE DASHBOARD
+function updateDashboard() {
+
+    const data = getDashboardData();
+
+    updateXP(data);
+
+    updateStreak(data);
+
+    updateChallenge(data.history);
+
+    updateRecentActivity(data.history);
+
+    console.log("EcoQuest Dashboard Updated");
+
+    console.log("XP:", data.xp);
+
+    console.log("Total scans:", data.totalScans);
+
+    console.log("History:", data.history);
+
+}
+
+
+// RUN
+updateDashboard();
+
+</script>
+
+</body>
+</html>
